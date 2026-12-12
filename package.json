@@ -1,0 +1,87 @@
+{
+  "name": "zeroblur",
+  "version": "0.1.0",
+  "description": "Ultra-fast, zero-dependency, zero-allocation BlurHash decoder (and optional tree-shakeable encoder) for browsers, Node.js, Bun, Deno, and Edge runtimes.",
+  "keywords": [
+    "blurhash",
+    "blur",
+    "placeholder",
+    "image",
+    "decoder",
+    "encoder",
+    "zero-dependency",
+    "zero-allocation",
+    "performance",
+    "lut",
+    "typescript",
+    "edge",
+    "cloudflare-workers",
+    "nextjs",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "Adam Klement",
+  "homepage": "https://github.com/ZeroToil/zeroblur#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZeroToil/zeroblur.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZeroToil/zeroblur/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./encode": {
+      "import": {
+        "types": "./dist/encode.d.ts",
+        "default": "./dist/encode.mjs"
+      },
+      "require": {
+        "types": "./dist/encode.d.cts",
+        "default": "./dist/encode.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "bun run bench/benchmark.ts",
+    "bench:node": "node bench/benchmark.ts",
+    "size": "node scripts/check-size.mjs",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build && npm run size"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "blurhash": "^2.0.5",
+    "fast-blurhash": "^1.1.4",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
